@@ -1,3 +1,4 @@
+// Superclasse Automovel - Classe pai
 public class Automovel {
     private String modelo;
     private String marca;
