@@ -3,7 +3,7 @@ public class MainHeranca {
         System.out.println("Sistema Integrado da Concessionaria\n");
 
         // 1. Instanciando um Caminhão (Subclasse 1)
-        Caminhao caminhaoGrande = new Caminhao(80.0, 6, 2024, "Scania", "R 540", 720000.00);
+        Caminhao caminhaoGrande = new Caminhao(80.0, 6, 2024, "Scania", "R 540", 720000.00); 
         // 2. Instanciando diferentes carros (Subclasse 2)
         // Aqui demonstramos os exemplos de carroceria: SUV, Sedan, Hatch, e Cupê
         Carro carroSUV = new Carro (2025, "Honda", "HR-V", 160000.0, 4, "SUV");
