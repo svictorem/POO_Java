@@ -1,3 +1,4 @@
+//package br.gov.cetam.servico;
 // Superclasse Automovel - Classe pai
 public class Automovel {
     private String modelo;
