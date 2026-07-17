@@ -1,4 +1,4 @@
-//package br.gov.cetam.modelo;
+package br.gov.cetam.modelo;
 import br.gov.cetam.servico.ControlavelAmbiental;
 
 public class Carro extends Automovel implements ControlavelAmbiental {
