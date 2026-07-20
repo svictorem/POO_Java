@@ -58,6 +58,6 @@ public class MainHeranca {
         carro4.exibirInformacoes();
 
         System.out.println("=== FICHA TÉCNICA DO TRANSPORTE PESADO ===");
-        caminhao.exibirInformacoes();
+        caminhao1.exibirInformacoes();
     }
 }

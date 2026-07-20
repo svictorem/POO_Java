@@ -1,4 +1,4 @@
-//package br.gov.cetam.modelo;
+package br.gov.cetam.modelo;
 
 // Superclasse Automovel - Classe pai
 public abstract class Automovel {

@@ -1,4 +1,5 @@
 package br.gov.cetam.modelo;
+
 import br.gov.cetam.servico.ControlavelAmbiental;
 
 public class Caminhao extends Automovel implements ControlavelAmbiental {
@@ -34,6 +35,19 @@ public class Caminhao extends Automovel implements ControlavelAmbiental {
         } else {
             System.out.println("Alerta de Segurança: Peso de " + peso + "t excede o limite máximo de " + this.capacidadeCarga + "t!");
         }
+    }
+
+    //Sobrescrita de Método (Polimorfismo): Vamos adaptar a Ficha Técnica para o caminhão.
+    @Override
+    public void realizarVistoriaGases(){
+        System.out.println("Iniciando teste de capacidade de fumaça preta no escapamento do caminhao (" + getModelo() + ")");
+        System.out.println("Nivel de particulas dentro do limite permitido pela legalizacao da carga pesada. ");
+    }
+
+    @Override
+    public boolean emitirLaudoSeguranca(){
+        System.out.println("Laudo de Segurança Ambiental de Tranporte pesado valido. ");
+        return true;
     }
 
     // Sobrescrita de Método (Polimorfismo): Vamos adaptar a Ficha Técnica para o Caminhão
