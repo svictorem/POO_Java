@@ -1,63 +1,52 @@
 package br.gov.cetam.modelo.app;
 
 import br.gov.cetam.modelo.Carro;
+import br.gov.cetam.modelo.Motocicleta;
+import br.gov.cetam.modelo.VeiculoTerrestre;
 import br.gov.cetam.modelo.Caminhao;
+import br.gov.cetam.modelo.Onibus;
 
 public class MainHeranca {
     public static void main(String[] args) {
-        System.out.println("Sistema Integrado da Concessionaria\n");
+        // Imprime no console o cabeçalho informando o início do sistema
+        System.out.println("INICIANDO O SISTEMA INTEGRADO DE CONCESSIONÁRIA E VISTORIA");
 
-        // 1. Instanciando um Caminhão (Subclasse 1)
-        Caminhao caminhao1 = new Caminhao(80.0, 6, 2024, "Scania", "R 540", 720000.00); 
-        // 2. Instanciando diferentes carros (Subclasse 2)
-        // Aqui demonstramos os exemplos de carroceria: SUV, Sedan, Hatch, e Cupê
-        Carro carro1 = new Carro (2025, "Honda", "HR-V", 160000.0, 4, "SUV");
-        Carro carro2 = new Carro (2024, "Toyota", "Corola", 150000.0, 4, "Sedan");
-        Carro carro3 = new Carro(2022, "Chevrolet", "Onix", 85000.0, 4, "Hatch");
-        Carro carro4 = new Carro(2026, "Ford", "Mustang", 250000.0, 2, "Cupê");
+        // Instancia um Carro pequeno e armazena numa referência polimórfica do tipo VeiculoTerrestre
+        VeiculoTerrestre carroPequeno = new Carro("PHA-1E24", "Chevrolet", "Onix", 2023, 85000.00, 4, "Pequeno", "Hatch");
+        // Instancia um Carro grande/SUV armazenado em uma referência do tipo VeiculoTerrestre
+        VeiculoTerrestre carroGrande = new Carro("PHB-5F45", "Toyota", "SW4", 2025, 380000.00, 4, "Grande", "SUV");
+        // Instancia um Ônibus metropolitano em uma referência do tipo VeiculoTerrestre
+        VeiculoTerrestre onibusMetropolitano = new Onibus("PHC-9C81", "Mercedes-Benz", "Torino", 2024, 620000.00, 48, false);
+        // Instancia uma Motocicleta em uma referência do tipo VeiculoTerrestre
+        VeiculoTerrestre motoUrbana = new Motocicleta("PHD-4G12", "Honda", "CG 160", 2024, 18000.00, 160, "Elétrica");
+        // Instancia um Caminhão pesado em uma referência do tipo VeiculoTerrestre
+        VeiculoTerrestre caminhaoCacamba = new Caminhao("PHE-7H89", "Scania", "R 540", 2025, 750000.00, 80.0, 6);
 
-        // 3. Testando interações com os Carros de Passeio (Métodos herdados e exclusivos)
-        System.out.println("=== VISTORIA AMBIENTAL: VEICULOS DE PASSEIO ===");
-        carro1.realizarVistoriaGases();
-        System.out.println("Laudo Aprovado? " + carro1.emitirLaudoSeguranca());
+        // Agrupa todas as instâncias de veículos em um vetor (array) polimórfico de tipo VeiculoTerrestre
+        VeiculoTerrestre[] frota = {carroPequeno, carroGrande, onibusMetropolitano, motoUrbana, caminhaoCacamba};
 
-        System.out.println("=== VISTORIA AMBIENTAL: VEICULOS DE PASSEIO ===");
-        carro2.realizarVistoriaGases();
-        System.out.println("Laudo Aprovado? " + carro2.emitirLaudoSeguranca());
+        // Imprime o cabeçalho do primeiro bloco de testes
+        System.out.println("\n=== ETAPA 1: TESTE DOS MOTORES ===");
+        // Percorre cada elemento do array 'frota' usando um laço for-each
+        for (VeiculoTerrestre v : frota) {
+            // Executa o método ligarMotor() no veículo atual da iteração
+            v.ligarMotor();
+        }
 
-        System.out.println("=== VISTORIA AMBIENTAL: VEICULOS DE PASSEIO ===");
-        carro3.realizarVistoriaGases();
-        System.out.println("Laudo Aprovado? " + carro3.emitirLaudoSeguranca());
+        // Imprime o cabeçalho do segundo bloco de testes
+        System.out.println("\n=== ETAPA 2: INSPEÇÃO AMBIENTAL ===");
+        // Percorre cada elemento do array 'frota' novamente
+        for (VeiculoTerrestre v : frota) {
+            // Executa polimorficamente o método realizarVistoriaGases() específico de cada tipo de veículo
+            v.realizarVistoriaGases();
+        }
 
-        System.out.println("=== VISTORIA AMBIENTAL: VEICULOS DE PASSEIO ===");
-        carro4.realizarVistoriaGases();
-        System.out.println("Laudo Aprovado? " + carro4.emitirLaudoSeguranca());
-
-        //Simulação de teste para o Caminhão
-        System.out.println("=== VISTORIA AMBIENTAL: VEICULOS PESADO ===");
-        caminhao1.realizarVistoriaGases();
-        System.out.println("Laudo Aprovado? " + caminhao1.emitirLaudoSeguranca());
-
-        System.out.println();
-        carro3.ligarMotor();
-        carro3.novoPreco(87000.0);
-
-        System.out.println();
-        carro4.abrirPortaMalas();
-
-         // 4. Testando o Caminhão para contrapor com as regras do Carro
-        System.out.println("\n=== Interagindo com o Caminhão ===");
-        caminhao1.ligarMotor();
-        caminhao1.carregarCarga(45.0); // Método exclusivo de Caminhao
-
-        // 5. Exibindo as Fichas Técnicas Personalizadas (Polimorfismo em Ação)
-        System.out.println("\n=== FICHAS TÉCNICAS DOS CARROS DE PASSEIO ===");
-        carro1.exibirInformacoes();
-        carro2.exibirInformacoes();
-        carro3.exibirInformacoes();
-        carro4.exibirInformacoes();
-
-        System.out.println("=== FICHA TÉCNICA DO TRANSPORTE PESADO ===");
-        caminhao1.exibirInformacoes();
+        // Imprime o cabeçalho do terceiro bloco de testes
+        System.out.println("\n=== ETAPA 3: EMISSÃO DE FICHAS TÉCNICAS ===");
+        // Percorre cada elemento do array 'frota'
+        for (VeiculoTerrestre v : frota) {
+            // Executa polimorficamente o método exibirFichaTecnica() específico de cada classe filha
+            v.exibirFichaTecnica();
+        }
     }
 }

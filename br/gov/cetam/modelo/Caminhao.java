@@ -1,23 +1,11 @@
 package br.gov.cetam.modelo;
 
-import br.gov.cetam.servico.ControlavelAmbiental;
-
-public class Caminhao extends Automovel implements ControlavelAmbiental {
-    private double capacidadeCarga;
+public class Caminhao extends VeiculoCarga {
     private int numeroEixos;
 
-    public Caminhao(double capacidadeCarga, int numeroEixos, int ano, String marca, String modelo, double preco) {
-        super(ano, marca, modelo, preco);
-        this.capacidadeCarga = capacidadeCarga;
+    public Caminhao(String placa, String marca, String modelo, int ano, double valorComercial, double capacidadeCarga, int numeroEixos){
+        super(placa, marca, modelo, ano, valorComercial, capacidadeCarga);
         this.numeroEixos = numeroEixos;
-    }
-
-    public double getCapacidadeCarga() {
-        return capacidadeCarga;
-    }
-
-    public void setCapacidadeCarga(double capacidadeCarga) {
-        this.capacidadeCarga = capacidadeCarga;
     }
 
     public int getNumeroEixos() {
@@ -28,37 +16,30 @@ public class Caminhao extends Automovel implements ControlavelAmbiental {
         this.numeroEixos = numeroEixos;
     }
 
-    // Método exclusivo da subclasse
-    public void carregarCarga(double peso) {
-        if (peso <= this.capacidadeCarga) {
-            System.out.println("O caminhão " + getModelo() + " foi carregado com " + peso + " toneladas.");
-        } else {
-            System.out.println("Alerta de Segurança: Peso de " + peso + "t excede o limite máximo de " + this.capacidadeCarga + "t!");
-        }
+    // Sobrescreve o método da interface ControlavelAmbiental para vistoria de gases pesados
+    @Override
+    public void realizarVistoriaGases() {
+        // Exibe mensagem sobre o teste de opacidade da fumaça preta no escapamento
+        System.out.println("[Vistoria] Teste de opacidade de fumaça preta no escapamento do Caminhão pesado...");
+        // Exibe confirmação de que os níveis de particulados estão dentro do aceitável
+        System.out.println("Níveis de particulados aceitáveis.");
     }
 
-    //Sobrescrita de Método (Polimorfismo): Vamos adaptar a Ficha Técnica para o caminhão.
+    // Sobrescreve o método da interface para emitir o laudo de segurança
     @Override
-    public void realizarVistoriaGases(){
-        System.out.println("Iniciando teste de capacidade de fumaça preta no escapamento do caminhao (" + getModelo() + ")");
-        System.out.println("Nivel de particulas dentro do limite permitido pela legalizacao da carga pesada. ");
-    }
-
-    @Override
-    public boolean emitirLaudoSeguranca(){
-        System.out.println("Laudo de Segurança Ambiental de Tranporte pesado valido. ");
+    public boolean emitirLaudoSeguranca() {
+        // Retorna verdadeiro aprovando a emissão do laudo
         return true;
     }
 
-    // Sobrescrita de Método (Polimorfismo): Vamos adaptar a Ficha Técnica para o Caminhão
-    @Override // Esta anotação avisa o compilador que estamos modificando um método que veio da classe mãe
-    public void exibirInformacoes() {
-        // Podemos chamar o comportamento do método original usando super.exibirFichaTecnica()
-        super.exibirInformacoes();
-        // E agora adicionamos as informações específicas do caminhão no final
-        System.out.println("--- Dados do Transporte Pesado ---");
-        System.out.println("Capacidade Máxima: " + this.capacidadeCarga + " Toneladas");
-        System.out.println("Número de Eixos: " + this.numeroEixos);
-        System.out.println("==================================\n");
+    // Sobrescreve o método abstrato para exibir a ficha técnica específica do caminhão
+    @Override
+    public void exibirFichaTecnica() {
+        // Exibe o título do bloco da ficha técnica
+        System.out.println("\n--- Ficha Técnica: Caminhão ---");
+        // Imprime a placa e o modelo do caminhão
+        System.out.println("Placa: " + getPlaca() + " | Modelo: " + getModelo());
+        // Imprime a capacidade de carga em toneladas, quantidade de eixos e o valor comercial
+        System.out.println("Capacidade: " + getCapacidadeCargaToneladas() + "t | Eixos: " + numeroEixos + " | Valor: R$" + getValorComercial());
     }
 }

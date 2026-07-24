@@ -1,37 +1,43 @@
 package br.gov.cetam.modelo;
 
-import br.gov.cetam.servico.ControlavelAmbiental;
-
-public class Carro extends Automovel implements ControlavelAmbiental {
-    private int CO_2;
-    private String teste;
+public class Carro extends VeiculoTerrestre {
+    private String porte;
     private int numeroPortas;
     private String tipoCarroceria;
 
-    public Carro(int ano, String marca, String modelo, double preco, int numeroPortas, String tipoCarroceria) {
-        super(ano, marca, modelo, preco);
+    public Carro(String placa, String marca, String modelo, int ano, double valorComercial, int numeroPortas, String porte, String tipoCarroceria) {
+        super(placa, marca, modelo, ano, valorComercial);
         this.numeroPortas = numeroPortas;
+        this.porte = porte;
         this.tipoCarroceria = tipoCarroceria;
     }
 
-    public int getnumeroPortas() {
+    public String getPorte() {
+        return porte;
+    }
+
+    public void setPorte(String porte) {
+        this.porte = porte;
+    }
+
+    public int getNumeroPortas() {
         return numeroPortas;
     }
 
-    public void setnumeroPortas(int numeroPortas) {
+    public void setNumeroPortas(int numeroPortas) {
         this.numeroPortas = numeroPortas;
     }
 
-    public String gettipoCarroceria() {
+    public String getTipoCarroceria() {
         return tipoCarroceria;
     }
 
-    public void settipoCarroceria(String tipoCarroceria) {
+    public void setTipoCarroceria(String tipoCarroceria) {
         this.tipoCarroceria = tipoCarroceria;
     }
 
     public void abrirPortaMalas() {
-        System.out.println("O Porta-malas do carro " + getModelo() + " (" + gettipoCarroceria() + ") foi aberto pelo controle remoto.");
+        System.out.println("O Porta-malas do carro " + getModelo() + " (" + getTipoCarroceria() + ") foi aberto pelo controle remoto.");
     }
 
     @Override
@@ -46,14 +52,14 @@ public class Carro extends Automovel implements ControlavelAmbiental {
         return true;
     }
 
+    // Sobrescreve o método abstrato para exibir os dados técnicos do carro
     @Override
-    public void exibirInformacoes() {
-        super.exibirInformacoes();
-        System.out.println("--- Especificações do Carro ---");
-        System.out.println("Número de Portas: " + this.numeroPortas);
-        System.out.println("Tipo de Carroceria: " + this.tipoCarroceria);
-        System.out.println("Teste Realizado Carro de Passeio: " + this.CO_2);
-    System.out.println("Teste Concluido com sucesso! " + this.teste);
-        System.out.println("================================");
+    public void exibirFichaTecnica() {
+        // Exibe o cabeçalho da ficha técnica do carro
+        System.out.println("\n--- Ficha Técnica: Carro de Passeio ---");
+        // Exibe a placa e o modelo obtidos via getters herdados, além do porte do veículo
+        System.out.println("Placa: " + getPlaca() + " | Modelo: " + getModelo() + " | Porte: " + porte);
+        // Exibe a quantidade de portas, tipo de carroceria e o valor comercial
+        System.out.println("Portas: " + numeroPortas + " | Carroceria: " + tipoCarroceria + " | Preço: R$" + getValorComercial());
     }
 }
